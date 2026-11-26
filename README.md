@@ -2,7 +2,7 @@
 
 > 把短剧爆款方法论固化为一键生成的脚本引擎。纯前端、零依赖、离线可用、永久免费。
 
-[🌐 在线演示](https://manju-hook-studio.app.workbuddy.host/tool/?sharecode=WPP2EDXPD3) · [📖 使用教程](引流素材/03_教程与海报/使用教程.md) · [📝 真实案例](引流素材/02_爆款案例/真实生成案例集.md)
+[🌐 在线演示（GitHub Pages）](https://147-qwes.github.io/manju-hook-studio/) · [备用演示站](https://manju-hook-studio.app.workbuddy.host/tool/?sharecode=WPP2EDXPD3) · [📖 使用教程](引流素材/03_教程与海报/使用教程.md) · [📝 真实案例](引流素材/02_爆款案例/真实生成案例集.md)
 
 ## 一句话
 
