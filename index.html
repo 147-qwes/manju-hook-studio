@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幻影 · 漫剧爆款工厂（免费公共品）</title>
+<style>
+  :root{
+    --bg:#f5f8f7; --card:#fff; --ink:#1c2624; --sub:#66736f; --line:#e3ebe8;
+    --brand:#0f8a6a; --brand2:#16a982; --accent:#e0663f; --ok:#0f8a6a;
+    --shadow:0 6px 24px rgba(20,80,65,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:40px}
+  header{background:linear-gradient(120deg,#0f6f5a,#149377 55%,#22b08c);color:#fff;padding:24px 20px 60px;position:relative;overflow:hidden}
+  header:after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.09)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+  header .wrap{position:relative;z-index:1}
+  .headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  h1{font-size:25px;letter-spacing:.5px}
+  .tagline{opacity:.93;font-size:14px;margin-top:6px}
+  .scope{display:inline-block;margin-top:10px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.55);border-radius:8px;padding:6px 11px;font-size:12.5px;line-height:1.6}
+  .badge{display:inline-block;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.34);padding:3px 10px;border-radius:20px;font-size:12px;margin-top:12px}
+  .goods{margin-top:14px;background:rgba(0,0,0,.13);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.8}
+  .goods b{color:#d9ffe9}
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:20px;margin-top:-40px;position:relative;z-index:2}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+  .card h2{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#374844}
+  input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fbfdfc;color:var(--ink);transition:.2s}
+  input:focus,select:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(22,169,130,.12);background:#fff}
+  textarea{resize:vertical;min-height:64px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{border:none;border-radius:10px;padding:12px 16px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
+  .btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;width:100%;margin-top:18px;box-shadow:0 6px 16px rgba(15,138,106,.28)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(15,138,106,.36)}
+  .btn-ghost{background:#eaf6f2;color:var(--brand)}
+  .btn-ghost:hover{background:#d9f0e8}
+  .tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .tools .btn{flex:1;font-size:12px;padding:8px 10px;min-width:90px}
+  .empty{color:var(--sub);text-align:center;padding:70px 20px;font-size:14px}
+  .empty .ico{font-size:46px;display:block;margin-bottom:12px;opacity:.5}
+  .result-block{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff}
+  .result-block .k{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.5px;margin-bottom:6px}
+  .result-block .v{font-size:14px;white-space:pre-wrap}
+  .hook{background:linear-gradient(135deg,#fff4ef,#fff);border-color:#ffd9c9}
+  .hook .k{color:var(--accent)}
+  .twist{background:linear-gradient(135deg,#eefaf5,#fff);border-color:#cbeadd}
+  .twist .k{color:var(--ok)}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{padding:8px 12px;font-size:13px;cursor:pointer;color:var(--sub);border-bottom:2px solid transparent;font-weight:600}
+  .tab.active{color:var(--brand);border-color:var(--brand)}
+  .pane{display:none}.pane.active{display:block}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1c2624;color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .tip{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.6}
+  .footer{max-width:1100px;margin:26px auto 0;padding:0 18px;font-size:12px;color:var(--sub);text-align:center;line-height:1.9}
+  .count{font-size:12px;color:var(--sub);margin-left:auto}
+  .free-tag{display:inline-block;background:#eaf7f1;color:var(--ok);font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px;margin-left:6px;vertical-align:middle}
+  .batch-card{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;background:linear-gradient(135deg,#fbfefd,#fff)}
+  .batch-card .bt{font-size:14px;font-weight:700;color:var(--brand);margin-bottom:6px}
+  .batch-card .bm{font-size:12px;color:var(--sub);margin:3px 0}
+  .batch-card .bo{font-size:13px;margin-top:7px;line-height:1.7}
+  .license{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px;margin-top:20px}
+  .license h2{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .license .grant{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;margin-bottom:14px}
+  .license .grant div{font-size:13px;line-height:1.7;padding-left:22px;position:relative}
+  .license .grant div:before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}
+  .license .terms{font-size:12px;color:var(--sub);line-height:1.9;border-top:1px dashed var(--line);padding-top:12px}
+  .license .terms b{color:var(--ink)}
+  .mini-btn{font-size:11.5px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:#fbfdfc;color:var(--brand);cursor:pointer;font-family:inherit;font-weight:600}
+  .mini-btn:hover{background:#eaf7f1}
+  .mini-btn.danger{color:#c0392b;border-color:#f0d5d0}
+  .mini-btn.danger:hover{background:#fdf0ee}
+  .plat-switch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .plat-switch .pb{font-size:12px;padding:5px 11px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;font-family:inherit;font-weight:600}
+  .plat-switch .pb.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .modal-mask{position:fixed;inset:0;background:rgba(12,30,26,.52);display:none;align-items:center;justify-content:center;z-index:120;padding:18px}
+  .modal-mask.show{display:flex}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:620px;max-height:86vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+  .modal .mh{position:sticky;top:0;background:#fff;padding:18px 20px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;z-index:1}
+  .modal .mh h3{font-size:17px}
+  .modal .mb{padding:16px 20px 22px}
+  .modal .mf{font-size:12px;color:var(--sub);line-height:1.7;margin-bottom:14px}
+  .cg-item{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+  .cg-item .nm{font-weight:700;font-size:14px;flex:1}
+  .cg-item .meta{font-size:11px;color:var(--sub)}
+  .cg-form{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px}
+  .cg-form textarea{min-height:52px}
+  .cg-form .hint{font-size:11px;color:var(--sub);margin-top:3px}
+  .modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .modal-actions .btn{flex:1;min-width:120px;font-size:12.5px;padding:9px 10px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="headrow">
+      <div>
+        <h1>🎬 漫剧爆款工厂</h1>
+        <div class="tagline">把「黄金3秒 · 30秒反转 · 金手指 · 钩子结尾」固化成一键生成的脚本引擎</div>
+        <div class="scope">📌 定位说明：本工具不做画面和视频生成，专注把脚本结构想清楚——它是成片前的第一步，不是成片工具。</div>
+        <span class="badge">🌍 免费公共品 · 幻影出品 · 永久免费</span>
+      </div>
+    </div>
+    <div class="goods">
+      <b>公共品声明</b>：本工具由幻影制作，作为免费公共品发布。永久免费、无需注册、不收集任何数据、不含广告与支付，
+      生成的内容可自由使用、修改与再分发。你只需一个浏览器，打开即用。
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <!-- 输入区 -->
+    <div class="card">
+      <h2><span class="dot"></span>创作参数 <span class="free-tag">全部开放</span></h2>
+      <label>题材赛道</label>
+      <select id="genre">
+        <option value="xianxia">仙侠 / 玄幻</option>
+        <option value="scifi">科幻 / 末世</option>
+        <option value="urban">都市 / 逆袭</option>
+        <option value="romance">甜宠 / 情感</option>
+        <option value="suspense">悬疑 / 推理</option>
+        <option value="palace">宫斗 / 宅斗</option>
+      </select>
+      <button class="mini-btn" id="manageGenreBtn" style="margin-top:8px">＋ 自定义题材 / 导入模板</button>
+
+      <div class="row2">
+        <div>
+          <label>主角身份</label>
+          <input id="hero" placeholder="如：废柴赘婿">
+        </div>
+        <div>
+          <label>金手指</label>
+          <input id="golden" placeholder="留空则随机推荐">
+        </div>
+      </div>
+
+      <label>核心冲突 / 目标</label>
+      <input id="conflict" placeholder="如：三年之约后被家族抛弃，反向打脸">
+
+      <label>反派 / 对手（可选）</label>
+      <input id="villain" placeholder="如：势利岳母、天才师兄">
+
+      <label>短剧集数</label>
+      <select id="episodes">
+        <option value="30">30 集（竖屏短剧）</option>
+        <option value="60">60 集（长线连载）</option>
+        <option value="12">12 集（精品短剧）</option>
+      </select>
+
+      <button class="btn btn-primary" id="genBtn">⚡ 生成爆款脚本</button>
+      <div class="tools">
+        <button class="btn btn-ghost" id="copyBtn">📋 复制全文</button>
+        <button class="btn btn-ghost" id="exportBtn">⬇ 导出 MD</button>
+        <button class="btn btn-ghost" id="exportCsvBtn">⬇ 分镜 CSV</button>
+      </div>
+      <p class="tip">所有内容在你的浏览器本地生成，不上传任何数据。无水印、无使用限制。</p>
+    </div>
+
+    <!-- 结果区 -->
+    <div class="card">
+      <h2><span class="dot" style="background:var(--accent)"></span>生成结果 <span class="count" id="count"></span></h2>
+      <div class="tabs">
+        <div class="tab active" data-tab="story">故事结构</div>
+        <div class="tab" data-tab="scenes">分镜脚本</div>
+        <div class="tab" data-tab="prompt">AI 提示词</div>
+        <div class="tab" data-tab="batch">批量变体</div>
+        <div class="tab" data-tab="history">历史记录</div>
+      </div>
+
+      <div class="pane active" id="pane-story"><div class="empty"><span class="ico">✍️</span>填写左侧参数，点击生成<br>爆款结构将在这里呈现</div></div>
+      <div class="pane" id="pane-scenes"><div class="empty"><span class="ico">🎞️</span>分镜脚本将在这里呈现</div></div>
+      <div class="pane" id="pane-prompt"><div class="empty"><span class="ico">🎨</span>生成脚本后，这里显示完整提示词包</div></div>
+      <!-- 提示词平台切换条（生成后显示） -->
+      <div id="promptPlatBar" style="display:none;margin-top:14px">
+        <div style="font-size:12px;font-weight:700;color:var(--sub);margin-bottom:7px">提示词格式（切换即时生效，不影响其他内容）</div>
+        <div class="plat-switch" id="platSwitch">
+          <button class="pb on" data-plat="通用">通用</button>
+          <button class="pb" data-plat="即梦">即梦</button>
+          <button class="pb" data-plat="可灵">可灵</button>
+          <button class="pb" data-plat="Seedance">Seedance</button>
+        </div>
+      </div>
+      <div class="pane" id="pane-batch"><div class="empty"><span class="ico">⚡</span>点上方「批量变体」，一次生成 6 个题材的开局对比</div></div>
+      <div class="pane" id="pane-history"><div class="empty"><span class="ico">🕒</span>暂无历史记录</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="license">
+    <h2><span class="dot"></span>说明与授权</h2>
+    <div class="grant">
+      <div>永久免费，无需注册、登录、付费</div>
+      <div>无广告、无追踪、不收集任何数据</div>
+      <div>生成内容可自由使用、修改、商用</div>
+      <div>可自由复制、分发、再发布本工具</div>
+      <div>可离线运行，可部署到任何平台</div>
+      <div>无需署名，署名仅为来源说明</div>
+    </div>
+    <div class="terms">
+      <b>功能边界：</b>本工具专注于脚本结构层——开场、反转、金手指、结尾、分镜与提示词；不生成画面、图片或视频，
+      也不是成片软件。它是成片前的第一步，可把生成的脚本与提示词导入任意绘图/视频工具继续制作。<br>
+      <b>授权条款：</b>本工具及其生成内容由幻影作为免费公共品发布，授予使用者永久、全球、免版税、不可撤销的使用权，
+      包括但不限于复制、修改、商用、再分发和二次创作，无需另行许可或署名。工具按「现状」提供，不附任何担保，
+      使用风险由使用者自行承担。你有权把它变成你自己的东西——这正是公共品的意义。
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  幻影出品 · 漫剧爆款工厂 · 免费公共品<br>
+  永久免费 · 无需注册 · 本地生成 · 无广告无支付 · 内容可自由使用与再分发<br>
+  愿这个工具，帮到每一个认真做漫剧的人。
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- 自定义题材管理弹窗 -->
+<div class="modal-mask" id="genreModal">
+  <div class="modal">
+    <div class="mh">
+      <h3>🗂 自定义题材库</h3>
+      <button class="mini-btn" id="closeModalBtn">✕ 关闭</button>
+    </div>
+    <div class="mb">
+      <div class="mf">添加你自己的题材赛道，永久保存在本机浏览器。生成时和内置题材一样可用；可导出 JSON 备份或分享给他人导入。不上传任何数据。</div>
+      <div id="cgList"></div>
+      <div class="cg-form">
+        <label style="font-size:13px;font-weight:600;color:#374844">新建题材</label>
+        <div class="row2" style="margin-top:6px">
+          <div><input id="cgName" placeholder="题材名称，如：末世求生"></div>
+          <div><input id="cgPalette" placeholder="视觉风格（可留空）"></div>
+        </div>
+        <label>开场钩子（每行一条）</label><textarea id="cgOpen" rows="2" placeholder="一行一个钩子"></textarea>
+        <label>反转（每行一条）</label><textarea id="cgTwist" rows="2" placeholder="第30秒反转，一行一条"></textarea>
+        <label>金手指（每行一条）</label><textarea id="cgGolden" rows="2" placeholder="一行一个金手指"></textarea>
+        <label>结尾钩子（每行一条）</label><textarea id="cgEnd" rows="2" placeholder="一行一个结尾"></textarea>
+        <div class="hint">至少填「题材名称」和「开场钩子」即可保存，其余留空会自动从通用模板补齐。</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="cgAddBtn" style="margin-top:0">＋ 保存题材</button>
+        <button class="btn btn-ghost" id="cgExportBtn">⬇ 导出模板</button>
+        <button class="btn btn-ghost" id="cgImportBtn">⬆ 导入模板</button>
+      </div>
+      <input type="file" id="cgFile" accept=".json,application/json" style="display:none">
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ 方法论数据引擎（6 大题材） ============ */
+const DATA = {
+  xianxia:{
+    openings:[
+      "他被废掉灵根逐出宗门，却在跌落悬崖时，捡到一本《吞天诀》——三日后，全宗门的长老跪在他洞府外，只求他收徒。",
+      "大婚当夜，新娘当众拔剑刺穿他的胸口：'你配不上我。'血泊中，他体内的上古血脉，醒了。",
+      "所有人都笑他练了十年还是炼气一层，直到今天，他把宗门千年第一天才一拳打入地心。"
+    ],
+    goldenTips:["上古血脉 / 失传功法","吞噬灵力越战越强","预知他人功法破绽","炼丹天赋满级"],
+    twists:[
+      "第30秒反转：观众以为他是废柴 ✦ 其实他一直在隐藏实力，故意被逐出门，只为引出真正的幕后黑手。",
+      "第30秒反转：那本破书不是功法 ✦ 而是封印着一位上古大帝的记忆，每翻一页，他就强一分。",
+      "第30秒反转：所有人以为他要报仇 ✦ 他却跪下喊了反派一声'师父'——一场更大的棋局浮出水面。"
+    ],
+    endings:[
+      "钩子结尾：他抬手撕开天空，露出一扇通往上界的门：'你们眼中的天下，不过是我家的后院。'",
+      "钩子结尾：就在他准备收手时，一道声音从身后传来：'孩子，你终于长大了。'——而他父亲，本该在十年前就死了。",
+      "钩子结尾：镜头拉远，他脚下跪着的，是整片大陆的宗门之主。"
+    ],
+    scenes:[
+      ["0-3s","特写：主角被踩在泥水里，嘴角带血，眼神却异常冷静","俯拍+慢推","'废柴也配姓叶？'","拳脚相交的闷响"],
+      ["3-15s","闪回：三日前的退婚大典，新娘撕碎婚约","快切+闪白","'这婚，我退定了。'","碎裂声+低频轰鸣"],
+      ["15-30s","悬崖底，主角掌心浮现古老符文，金光冲天","环绕上升","'原来……这才是我的命。'","心跳加速+能量涌动"],
+      ["30-60s","主角归来，一掌震退天才师兄，满场死寂","低机位仰拍","'三十年河东，今日，该还了。'","骨裂声+全场倒吸冷气"],
+      ["结尾","宗门长老集体跪拜，主角背身走向云端","拉远+淡出","'我要的，从来不是这里。'","史诗弦乐高潮"]
+    ],
+    palette:"水墨青金、仙气云雾、朱红符文、飞剑流光"
+  },
+  scifi:{
+    openings:[
+      "人类最后的战舰坠毁在敌星，所有人都以为他死了——直到敌人的指挥系统里，出现了一个人类的声音。",
+      "他只是个修飞船的底层技工，却在世界毁灭倒计时10秒时，收到了一条来自未来的信息：'别按下那个按钮。'",
+      "系统在他脑中响起：'宿主，距离地球毁灭还有24小时，而你，是唯一能阻止它的人。'"
+    ],
+    goldenTips:["预知未来的系统","可进化的机甲核心","解读外星语言","时间倒流30秒"],
+    twists:[
+      "第30秒反转：观众以为他是救世主 ✦ 其实毁灭指令，正是他自己五年前亲手写下的。",
+      "第30秒反转：那条未来信息不是求救 ✦ 而是他自己的墓志铭——他必须死，才能拯救所有人。",
+      "第30秒反转：敌人的主脑苏醒 ✦ 它说出第一句话：'孩子，欢迎回家。'——人类才是入侵者。"
+    ],
+    endings:[
+      "钩子结尾：他按下启动键，整颗星球开始折叠：'这不是结束，是下一次开始。'",
+      "钩子结尾：镜头切到太空深处，无数相同的飞船正在逼近：'原来，我们从来不是第一批。'",
+      "钩子结尾：系统最后一条日志：'任务完成。下一号实验体，已投放。'"
+    ],
+    scenes:[
+      ["0-3s","特写：警报红光闪烁，倒计时跳动","快速推拉","'十、九、八……'","警报蜂鸣"],
+      ["3-15s","战舰爆炸，主角被甩入太空","手持晃动","'我不信命。'","爆炸轰鸣+失真"],
+      ["15-30s","脑中系统界面亮起，数据流倾泻","第一视角UI","'检测到唯一解。'","电子合成音"],
+      ["30-60s","主角驾驶机甲爆发，击穿敌舰","低角度跟拍","'这一拳，为了地球。'","金属碰撞+引擎轰鸣"],
+      ["结尾","星云中，一艘更大的母舰阴影笼罩","极速拉远","'它们……来了。'","低频次声波"]
+    ],
+    palette:"冷蓝金属、霓虹数据流、暗红警报、太空冷光"
+  },
+  urban:{
+    openings:[
+      "他在岳母家当赘婿受尽屈辱，直到手机响起——首富秘书：'董事长，集团等您回去接班。'",
+      "被前女友当众扇了一巴掌后，他的手机弹出一条新闻：'神秘富豪收购了她公司的全部股份。'",
+      "所有人都以为他是来讨债的穷亲戚，直到他掏出黑卡，刷掉了整栋楼。"
+    ],
+    goldenTips:["隐藏的超级身份","神级医术 / 赌石眼","能听见别人心声","十年前埋下的巨额资产"],
+    twists:[
+      "第30秒反转：观众以为他是暴发户 ✦ 其实他早就拥有一切，装穷只为看清谁的真心。",
+      "第30秒反转：那通电话不是巧合 ✦ 是他三年前布下的局，今天，鱼儿该收网了。",
+      "第30秒反转：前女友转身想复合 ✦ 他却把黑卡递给了旁边一直被嘲笑的清洁工。"
+    ],
+    endings:[
+      "钩子结尾：黑色车队驶来，他为她拉开车门：'抱歉，我的世界，你够不着。'",
+      "钩子结尾：镜头一转，他摘下眼镜，露出和电视上通缉犯一模一样的脸。",
+      "钩子结尾：'爸，我回来了。'——他身后的大厦，全城最高的那栋，姓他的姓。"
+    ],
+    scenes:[
+      ["0-3s","特写：一杯水泼在他脸上，众人哄笑","固定机位","'赘婿也想上桌？'","杯子碎裂声"],
+      ["3-15s","闪回：三年前他签下那份隐藏协议","闪白+快切","'忍，是为了今天。'","时钟滴答"],
+      ["15-30s","手机震动，屏幕显示首富来电","特写推近","'董事长，该回家了。'","铃声+全场安静"],
+      ["30-60s","他起身，黑卡拍在桌上，全场哗然","环绕跟拍","'这顿，我请——整栋楼。'","倒吸冷气+低音炮"],
+      ["结尾","车队驶来，他背对众人上车","拉远","'游戏，才刚开始。'","引擎轰鸣"]
+    ],
+    palette:"都市夜景、黑色豪车、金色黑卡、霓虹反光"
+  },
+  romance:{
+    openings:[
+      "她以为自己只是他的普通助理，直到那晚，她撞见他单膝跪地，对另一个女人说：'我只要她。'",
+      "分手三年后，她在凝血报告上看到一行字：'配偶栏：他。'——原来当年他偷偷结了婚。",
+      "她替他挡下那一刀时，听见他崩溃的怒吼：'你知不知道，我等这一天等了十年！'"
+    ],
+    goldenTips:["读心术听见他的真心","失忆后重逢","隐藏的婚约","能看到他人的剩余时间"],
+    twists:[
+      "第30秒反转：观众以为他有新欢 ✦ 其实那个女人，是替她挡灾的替身，他从未放下。",
+      "第30秒反转：她以为是被抛弃 ✦ 其实他三年前就被诊断出绝症，故意推开她。",
+      "第30秒反转：他冷酷无情的外表 ✦ 每晚都会在她不知道的角落，看她睡着的视频。"
+    ],
+    endings:[
+      "钩子结尾：她转身离开，他终于追出来喊出那三个字——镜头却切到，他手里攥着的病历单。",
+      "钩子结尾：'这次，换我追你。'她停下脚步，回头，眼里有泪也有笑。",
+      "钩子结尾：婚礼上，司仪问'有反对的吗'，他忽然看向门口——那里站着一个本该死去的人。"
+    ],
+    scenes:[
+      ["0-3s","特写：她看到那条消息，手指颤抖","推近眼部","'原来，我只是一个替身。'","心跳声"],
+      ["3-15s","闪回：雨夜分手，他转身时的红眼眶","慢镜闪回","'走，别回头。'","雨声"],
+      ["15-30s","她翻出旧照片，背面写着日期","俯拍特写","'那年……他记了整整十年。'","轻柔钢琴"],
+      ["30-60s","他冲进雨里，抓住她的手","手持跟拍","'我喜欢的人，从来只有你。'","雨声+喘息"],
+      ["结尾","两人相拥，镜头定格在她含泪的笑","缓慢拉远","'这一次，别再放手。'","弦乐升温"]
+    ],
+    palette:"暖光柔焦、雨后街景、浅粉浅蓝、逆光剪影"
+  },
+  suspense:{
+    openings:[
+      "警方在废弃工厂找到一具尸体，死者长得和他一模一样——而他自己，正坐在审讯室里。",
+      "她收到一条短信：'你明天会死。'她以为恶作剧，直到第二天，短信里的时间，一分不差地应验。",
+      "连环案告破，凶手落网，可他在警局冷静地说：'你们抓错人了，真正的凶手，是我妻子。'"
+    ],
+    goldenTips:["能预见死亡时间","过目不忘的细节脑","多重切换人格","接触物体读取记忆"],
+    twists:[
+      "第30秒反转：观众以为凶手是他 ✦ 其实所有证据，都是他故意留下，只为引出真正的操盘手。",
+      "第30秒反转：那条预警短信 ✦ 是他自己发的——用三天后才会拥有的手机。",
+      "第30秒反转：死者不是别人 ✦ 是他自己未来的尸体，而时间，正在闭合。"
+    ],
+    endings:[
+      "钩子结尾：他打开那扇门，门后站着的人，长着和自己一模一样的脸。",
+      "钩子结尾：'你以为破了案？'摄像头亮起，屏幕里，是他自己微笑的脸。",
+      "钩子结尾：镜头定格在那条短信：'下一条，轮到你了。'——发送时间：明天。"
+    ],
+    scenes:[
+      ["0-3s","特写：尸体脸部被揭开，露出与他相同的脸","快速推近","'这……是我？'","刺耳高频音"],
+      ["3-15s","审讯室，他面无表情接受盘问","冷暖对切","'我不认识他。'","日光灯嗡鸣"],
+      ["15-30s","他脑中闪回案发片段，细节逐一亮起","蒙太奇快切","'等等，那个细节不对。'","时钟放大"],
+      ["30-60s","他锁定真凶，与妻子对峙","低角度仰拍","'你骗了所有人，包括我。'","死寂+突然的鼓点"],
+      ["结尾","门后站着另一个'他'","极慢推近","'我们，该换换了。'","心跳+静默"]
+    ],
+    palette:"冷灰蓝、霓虹暗调、血红细节、阴影高对比"
+  },
+  palace:{
+    openings:[
+      "她被诬陷通奸，跪在雨里等死——三日后，害她的人全被剥皮示众，而她成了新皇的妃。",
+      "入宫第一天，她就撞见死对头被沉井，宫女吓得发抖，她却笑了：'这才刚开始。'",
+      "皇帝赐她一杯毒酒，她一饮而尽，却不知这杯酒，能让她看见每个人心里的鬼。"
+    ],
+    goldenTips:["读心术看穿人心","医术 / 制毒双绝","预知后宫风波","能听见亡魂低语"],
+    twists:[
+      "第30秒反转：观众以为她是受害者 ✦ 其实这整场陷害，是她亲手设计的翻身局。",
+      "第30秒反转：毒酒没毒死她 ✦ 反而解开了她体内封印多年的记忆——她才是真正的皇血。",
+      "第30秒反转：皇帝以为掌控全局 ✦ 她微微一笑：'陛下，您喝的茶，我换了。'"
+    ],
+    endings:[
+      "钩子结尾：她坐上凤位，俯视群臣：'这天下，该换个规矩了。'",
+      "钩子结尾：她打开密诏，上面写着的名字，是她自己。",
+      "钩子结尾：'娘娘，该喝药了。'她抬头，端药的人，是三年前死去的贴身宫女。"
+    ],
+    scenes:[
+      ["0-3s","特写：她跪在雨中，额头触地，眼神冰冷","俯拍慢推","'臣妾……认罪。'","雨声+鞭响"],
+      ["3-15s","闪回：她发现被陷害的真相","闪白快切","'好一招借刀杀人。'","琴弦紧绷"],
+      ["15-30s","毒酒入喉，她眼中闪过金光","特写眼部","'原来如此。'","心跳+低频"],
+      ["30-60s","她当众反杀，证据确凿，众人跪伏","环绕仰拍","'今日，该清算了。'","惊堂木+倒吸冷气"],
+      ["结尾","她凤袍加身，走向权力顶峰","拉远+慢镜","'这局，我赢了。'","编钟+弦乐"]
+    ],
+    palette:"朱红宫墙、鎏金器物、墨色宫装、烛火摇曳"
+  }
+};
+
+/* ============ 核心 ============ */
+const GENRE_NAMES = {xianxia:'仙侠玄幻',scifi:'科幻末世',urban:'都市逆袭',romance:'甜宠情感',suspense:'悬疑推理',palace:'宫斗宅斗'};
+const GENERIC_SCENES = [
+  ["0-3s","特写：主角身处绝境，眼神却冷静得反常","俯拍+慢推","'我等这一天，很久了。'","心跳+低频轰鸣"],
+  ["3-15s","闪回：揭示命运转折的那一刻","快切+闪白","'原来如此。'","时钟滴答+低频"],
+  ["15-30s","主角掌心浮现异象，力量觉醒","环绕上升","'这才是我的命。'","能量涌动+音效渐强"],
+  ["30-60s","主角强势反击，全场死寂","低机位仰拍","'现在，轮到我了。'","爆裂声+倒吸冷气"],
+  ["结尾","镜头拉远，更大的棋局浮现","拉远+淡出","'游戏，才刚开始。'","高潮弦乐+留白"]
+];
+const CUSTOM_KEY='manju_custom_genres';
+function getCustomGenres(){try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]')}catch(e){return []}}
+function saveCustomGenres(a){localStorage.setItem(CUSTOM_KEY,JSON.stringify(a))}
+function allData(){const d=Object.assign({},DATA);getCustomGenres().forEach(c=>{d[c.id]=c.data});return d}
+function allNames(){const n=Object.assign({},GENRE_NAMES);getCustomGenres().forEach(c=>{n[c.id]=c.name});return n}
+const G = k => allData()[k] || DATA.xianxia;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const splitLines = s => (s||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+let lastResult = null;
+let batchResults = null;
+let promptPlatform = '通用';
+const $ = id => document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ============ 提示词平台适配 ============ */
+function buildPrompt(plat, g, hero){
+  const scenes = g.scenes.map((s,i)=>`镜头${i+1}：${s[1]}，运镜${s[2]}，氛围${s[4]}`).join('\n');
+  const palette = g.palette;
+  if(plat==='即梦'){
+    return `【即梦 · 画面提示词】\n主体：${hero}，五官精致立体，面部特征全程一致，服装随剧情变化。\n场景氛围：${palette}。\n画质：电影级布光，8K，竖屏9:16，浅景深，细节丰富。\n\n【即梦 · 首帧/尾帧设计】\n${g.scenes.map((s,i)=>`镜头${i+1} 首帧：${s[1]}；尾帧承接下一镜，运镜${s[2]}`).join('\n')}\n\n【即梦 · 分镜动作】\n${scenes}\n\n【负面词】\n模糊，变形，多余肢体，文字水印，低质量，脸部崩坏。`;
+  }
+  if(plat==='可灵'){
+    return `【可灵 · 视频生成提示词】\n主体描述：${hero}，相貌固定，可穿不同服装，全程保持同一张脸。\n风格：${palette}，电影质感，竖屏9:16。\n\n【可灵 · 镜头运动】\n${g.scenes.map((s,i)=>`镜头${i+1}｜画面：${s[1]}｜ motion:${s[2]}｜台词：${s[3]}｜音效：${s[4]}`).join('\n')}\n\n【可灵 · 创意/一致性要点】\n• 同一角色在各镜头保持五官与服装连贯\n• 运镜节奏：${g.scenes[0][0]} 强钩子 → ${g.scenes[3][0]} 反转爆发 → 结尾留白\n• 时长建议：每镜 3-6 秒，总时长 20-30 秒\n\n【负面提示词】\n模糊，变形，多余肢体，文字，水印，低质量，脸部崩坏，画面抖动。`;
+  }
+  if(plat==='Seedance'){
+    return `【Seedance · 分镜脚本（英文友好）】\nGlobal style: ${palette}; cinematic lighting, 8K, vertical 9:16, shallow depth of field.\nCharacter consistency: ${hero}, fixed facial features, wardrobe changes per stage, same identity across all shots.\n\n【Shot list】\n${g.scenes.map((s,i)=>`Shot ${i+1} [${s[0]}]: ${s[1]}; camera: ${s[2]}; line: ${s[3]}; sfx: ${s[4]}`).join('\n')}\n\n【Negative prompt】\nblurry, deformed, extra limbs, watermark, text, low quality, face distortion.`;
+  }
+  return `【全局视觉风格】${palette}；电影级布光，8K，竖屏9:16，浅景深，细节丰富。\n\n【角色一致性提示词（每镜头复用）】\n${hero}，五官精致立体，眼神有故事感，服装随剧情阶段变化，面部特征保持一致。\n\n【分镜头视频提示词】\n${g.scenes.map((s,i)=>`镜头${i+1}：${s[1]}，运镜${s[2]}，氛围${s[4]}，${palette}`).join('\n')}\n\n【负面提示词】\n模糊，变形，多余肢体，文字水印，低质量，脸部崩坏。`;
+}
+
+/* ============ 生成核心 ============ */
+function generate(){
+  const genreVal = $('genre').value;
+  const g = G(genreVal);
+  const hero = $('hero').value.trim() || '落魄少年';
+  const golden = $('golden').value.trim() || pick(g.goldenTips);
+  const conflict = $('conflict').value.trim() || '被至亲背叛后强势逆袭';
+  const villain = $('villain').value.trim() || '势利小人';
+  const eps = $('episodes').value;
+
+  const opening = pick(g.openings).replace(/他/g,'「'+hero+'」');
+  const twist = pick(g.twists);
+  const ending = pick(g.endings);
+
+  const story =
+`【剧名建议】《${hero}：${golden}》· ${eps}集竖屏短剧
+
+【一句话卖点】
+${hero}遭${villain}践踏，绝境觉醒「${golden}」，围绕「${conflict}」展开一场爽感拉满的逆袭。
+
+【黄金3秒开场】
+${opening}
+
+【30秒反转】
+${twist}
+
+【金手指设定】
+${golden}——前期被压制得越狠，觉醒后的爆发越爽；每次使用付出代价，制造持续悬念。
+
+【人物关系】
+· 主角：${hero}（隐忍型，外弱内强）
+· 对手：${villain}（推动冲突、制造爽点）
+· 关键转折人物：一位身份成谜的引路人
+
+【钩子结尾】
+${ending}
+
+【节奏公式】
+每集 = 3秒强钩子开场 + 15秒铺垫压迫 + 30秒反转打脸 + 结尾悬念钩子，全程高密度，不留尿点。`;
+
+  const scenesText = g.scenes.map((s,i)=>
+`镜头 ${i+1}  ｜  ${s[0]}
+画面：${s[1]}
+运镜：${s[2]}
+台词：${s[3]}
+音效：${s[4]}`
+  ).join('\n\n');
+
+  const promptText = buildPrompt(promptPlatform, g, hero);
+
+  lastResult = {story, scenes:scenesText, prompt:promptText, scenesRaw:g.scenes, promptCtx:{g,hero}, meta:{hero,golden,eps,genre:genreVal,time:new Date().toLocaleString('zh-CN')}};
+
+  $('pane-story').innerHTML = storyHTML(story);
+  $('pane-scenes').innerHTML = block('分镜脚本 · '+g.scenes.length+' 镜', scenesText);
+  $('pane-prompt').innerHTML = block('AI 视频 / 绘图提示词 · '+promptPlatform, promptText);
+  $('promptPlatBar').style.display = 'block';
+  $('count').textContent = `已生成 · ${eps}集方案`;
+
+  saveHistory(lastResult);
+  toast('✅ 脚本生成完成');
+}
+
+/* ============ 批量变体 ============ */
+function batchGenerate(){
+  const names = ['叶凡','林辰','苏晚','楚天','姜九','沈砚'];
+  const keys = Object.keys(DATA);
+  batchResults = keys.map((gk,i)=>{
+    const g = DATA[gk];
+    const hero = names[i];
+    return {
+      genre:GENRE_NAMES[gk],
+      hero,
+      golden:pick(g.goldenTips),
+      opening:pick(g.openings).replace(/他/g,'「'+hero+'」'),
+      twist:pick(g.twists)
+    };
+  });
+  const html = batchResults.map((v,i)=>
+`<div class="batch-card">
+  <div class="bt">${i+1}. ${v.genre} ·《${v.hero}：${v.golden}》</div>
+  <div class="bm">【黄金3秒】${v.opening}</div>
+  <div class="bm">【反转】${v.twist}</div>
+</div>`
+  ).join('');
+  $('pane-batch').innerHTML = html + '<button class="btn btn-ghost" id="copyBatchBtn" style="margin-top:8px">📋 复制全部变体</button>';
+  $('copyBatchBtn').addEventListener('click',copyBatch);
+  toast('⚡ 已生成 6 个题材变体');
+}
+function copyBatch(){
+  if(!batchResults){toast('请先生成批量变体');return}
+  const text = batchResults.map((v,i)=>`${i+1}. 【${v.genre}】《${v.hero}：${v.golden}》\n黄金3秒：${v.opening}\n反转：${v.twist}`).join('\n\n');
+  navigator.clipboard.writeText(text).then(()=>toast('📋 变体已复制')).catch(()=>toast('复制失败，请手动选择'));
+}
+
+/* ============ 工具函数 ============ */
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function block(title, text){
+  return `<div class="result-block"><div class="k">${title}</div><div class="v">${escapeHtml(text)}</div></div>`;
+}
+function storyHTML(text){
+  const lines = text.split('\n');
+  let html = '';
+  lines.forEach(l=>{
+    if(/^【黄金3秒/.test(l)) html += `<div class="result-block hook"><div class="k">${l.replace(/【|】/g,'')}</div><div class="v">`;
+    else if(/^【30秒反转】|^【钩子结尾】/.test(l)){
+      html += `</div></div><div class="result-block twist"><div class="k">${l.replace(/【|】/g,'')}</div><div class="v">`;
+    }
+    else if(/^【/.test(l)){
+      if(html.indexOf('class="v"')>=0) html += '</div></div>';
+      html += `<div class="result-block"><div class="k">${l.replace(/【|】/g,'')}</div><div class="v">`;
+    }
+    else if(l.trim()) html += escapeHtml(l)+'\n';
+  });
+  if(html.indexOf('class="v"')>=0) html += '</div></div>';
+  return html;
+}
+
+/* ============ 历史记录 ============ */
+function getHistory(){try{return JSON.parse(localStorage.getItem('manju_history')||'[]')}catch(e){return []}}
+function saveHistory(r){const h=getHistory();h.unshift(r);localStorage.setItem('manju_history',JSON.stringify(h.slice(0,10)))}
+function renderHistory(){
+  const h=getHistory();
+  if(!h.length){$('pane-history').innerHTML='<div class="empty"><span class="ico">🕒</span>暂无历史记录</div>';return}
+  $('pane-history').innerHTML = h.map((r,i)=>
+    `<div class="result-block"><div class="k">#${i+1} · ${escapeHtml(r.meta.hero)} · ${r.meta.eps}集 · ${escapeHtml(r.meta.time)}</div><div class="v">金手指：${escapeHtml(r.meta.golden)}</div></div>`
+  ).join('') + `<button class="btn btn-ghost" style="margin-top:8px" onclick="clearHistory()">清空历史</button>`;
+}
+function clearHistory(){localStorage.removeItem('manju_history');renderHistory();toast('历史已清空')}
+
+/* ============ 导出 / 复制（无水印，仅署名） ============ */
+const SIGN = '\n\n---\n\n幻影出品 · 漫剧爆款工厂 · 免费公共品\n永久免费 / 无水印 / 内容可自由使用与再分发';
+function fullText(){
+  if(!lastResult) return '';
+  const base = `# ${lastResult.meta.hero} · 爆款短剧脚本方案\n\n${lastResult.story}\n\n---\n\n## 分镜脚本\n\n${lastResult.scenes}\n\n---\n\n## AI提示词\n\n${lastResult.prompt}`;
+  return base + SIGN;
+}
+function copyAll(){if(!lastResult){toast('请先生成脚本');return}navigator.clipboard.writeText(fullText()).then(()=>toast('📋 全文已复制')).catch(()=>toast('复制失败，请手动选择'))}
+function exportMD(){
+  if(!lastResult){toast('请先生成脚本');return}
+  const blob=new Blob([fullText()],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`${lastResult.meta.hero}_爆款脚本.md`;a.click();URL.revokeObjectURL(a.href);
+  toast('⬇ 已导出 Markdown');
+}
+function exportCSV(){
+  if(!lastResult){toast('请先生成脚本');return}
+  const rows=[['镜头','时间','画面','运镜','台词','音效']].concat(lastResult.scenesRaw);
+  const csv='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`${lastResult.meta.hero}_分镜表.csv`;a.click();URL.revokeObjectURL(a.href);
+  toast('⬇ 分镜 CSV 已导出');
+}
+
+/* ============ 事件绑定 ============ */
+$('genBtn').addEventListener('click',generate);
+$('copyBtn').addEventListener('click',copyAll);
+$('exportBtn').addEventListener('click',exportMD);
+$('exportCsvBtn').addEventListener('click',exportCSV);
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  $('pane-'+t.dataset.tab).classList.add('active');
+  if(t.dataset.tab==='history') renderHistory();
+  if(t.dataset.tab==='batch' && !batchResults) batchGenerate();
+}));
+
+/* ============ 自定义题材库 ============ */
+function refreshGenreOptions(){
+  const sel=$('genre');
+  const cur=sel.value;
+  const customs=getCustomGenres();
+  // 移除旧的自定义项
+  Array.from(sel.options).forEach(o=>{if(o.dataset.custom) sel.removeChild(o)});
+  customs.forEach(c=>{
+    const o=document.createElement('option');
+    o.value=c.id;o.textContent=c.name+'（自定义）';o.dataset.custom='1';
+    sel.appendChild(o);
+  });
+  if(customs.some(c=>c.id===cur)) sel.value=cur;
+}
+function renderCgList(){
+  const list=getCustomGenres();
+  $('cgList').innerHTML = list.length
+    ? list.map(c=>`<div class="cg-item"><div><div class="nm">${escapeHtml(c.name)}</div><div class="meta">开场 ${c.data.openings.length} · 反转 ${c.data.twists.length} · 金手指 ${c.data.goldenTips.length}</div></div><button class="mini-btn danger" data-del="${c.id}">删除</button></div>`).join('')
+    : '<div class="hint" style="padding:6px 0">还没有自定义题材，在下方添加。</div>';
+  document.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{
+    saveCustomGenres(getCustomGenres().filter(x=>x.id!==b.dataset.del));
+    renderCgList();refreshGenreOptions();toast('🗑 题材已删除');
+  }));
+}
+function addCustomGenre(){
+  const name=$('cgName').value.trim();
+  if(!name){toast('请填写题材名称');return}
+  const openings=splitLines($('cgOpen').value);
+  if(!openings.length){toast('请至少填写一条开场钩子');return}
+  const c={
+    id:'custom_'+Date.now(),
+    name,
+    data:{
+      openings,
+      twists:splitLines($('cgTwist').value).length?splitLines($('cgTwist').value):DATA.xianxia.twists,
+      goldenTips:splitLines($('cgGolden').value).length?splitLines($('cgGolden').value):DATA.xianxia.goldenTips,
+      endings:splitLines($('cgEnd').value).length?splitLines($('cgEnd').value):DATA.xianxia.endings,
+      scenes:GENERIC_SCENES,
+      palette:$('cgPalette').value.trim()||'电影级布光，8K，竖屏9:16，细节丰富'
+    }
+  };
+  const list=getCustomGenres();list.unshift(c);saveCustomGenres(list);
+  ['cgName','cgPalette','cgOpen','cgTwist','cgGolden','cgEnd'].forEach(id=>$(id).value='');
+  renderCgList();refreshGenreOptions();
+  $('genre').value=c.id;
+  toast('✅ 题材已保存并选中');
+}
+function exportCustomGenres(){
+  const list=getCustomGenres();
+  if(!list.length){toast('暂无自定义题材可导出');return}
+  const blob=new Blob([JSON.stringify({type:'manju-custom-genres',version:1,genres:list},null,2)],{type:'application/json;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='我的漫剧题材模板.json';a.click();URL.revokeObjectURL(a.href);
+  toast('⬇ 模板已导出');
+}
+function importCustomGenres(file){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const obj=JSON.parse(e.target.result);
+      const incoming=Array.isArray(obj)?obj:(obj.genres||[]);
+      if(!incoming.length||!incoming[0].name) throw new Error('格式不符');
+      const list=getCustomGenres();
+      incoming.forEach(c=>{
+        if(!c.data||!c.data.openings) return;
+        list.unshift({id:'custom_'+Date.now()+'_'+Math.floor(Math.random()*1000),name:c.name,data:c.data});
+      });
+      saveCustomGenres(list);renderCgList();refreshGenreOptions();toast('⬆ 已导入 '+incoming.length+' 个题材');
+    }catch(err){toast('导入失败：文件格式不符')}
+  };
+  reader.readAsText(file,'utf-8');
+}
+$('manageGenreBtn').addEventListener('click',()=>{$('genreModal').classList.add('show');renderCgList()});
+$('closeModalBtn').addEventListener('click',()=>$('genreModal').classList.remove('show'));
+$('genreModal').addEventListener('click',e=>{if(e.target===$('genreModal')) $('genreModal').classList.remove('show')});
+$('cgAddBtn').addEventListener('click',addCustomGenre);
+$('cgExportBtn').addEventListener('click',exportCustomGenres);
+$('cgImportBtn').addEventListener('click',()=>$('cgFile').click());
+$('cgFile').addEventListener('change',e=>{if(e.target.files[0]) importCustomGenres(e.target.files[0]);e.target.value=''});
+
+/* ============ 提示词平台切换 ============ */
+document.querySelectorAll('#platSwitch .pb').forEach(b=>b.addEventListener('click',()=>{
+  if(!lastResult||!lastResult.promptCtx){toast('请先生成脚本');return}
+  promptPlatform=b.dataset.plat;
+  document.querySelectorAll('#platSwitch .pb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const {g,hero}=lastResult.promptCtx;
+  lastResult.prompt=buildPrompt(promptPlatform,g,hero);
+  $('pane-prompt').innerHTML=block('AI 视频 / 绘图提示词 · '+promptPlatform,lastResult.prompt);
+  toast('🔄 已切换为「'+promptPlatform+'」格式');
+}));
+
+// 初始化：加载自定义题材到下拉框
+refreshGenreOptions();
+</script>
+</body>
+</html>
